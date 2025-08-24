@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparison</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .navbar {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo, .login {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .pages {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .pages a {
+            text-decoration: none;
+            color: #007bff;
+            padding: 5px;
+        }
+        .content {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+        .select-invoice, .compare-result {
+            width: 45%;
+        }
+        .invoice-list {
+            border: 1px solid #ddd;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        .invoice-item {
+            cursor: pointer;
+            padding: 5px;
+            border: 1px solid #ddd;
+            margin: 5px 0;
+        }
+        .invoice-item:hover {
+            background-color: #f0f8ff;
+        }
+        .selected-invoice {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .compare-button {
+            margin-bottom: 20px;
+        }
+        #comparisonResults {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Logo</div>
+        <div class="login">Login</div>
+    </div>
+    <div class="pages">
+        <a href="/">Home</a>
+        <a href="/invoices">Invoices</a>
+        <a href="/products">Products</a>
+        <a href="/comparison">Comparison</a>
+    </div>
+    <div class="content">
+        <div class="select-invoice">
+            <h2>Select Invoice List</h2>
+            <div class="invoice-list">
+                {% for file in invoice_files %}
+                <div class="invoice-item" onclick="selectInvoice('{{ file }}')">
+                    {{ file }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="compare-result">
+            <div class="selected-invoice" id="selectedInvoice">Selected Invoice: None</div>
+            <button class="compare-button" onclick="compareInvoice()">Compare</button>
+            <div id="comparisonResults">Comparison Results:</div>
+        </div>
+    </div>
+
+    <script>
+        let selectedInvoice = null;
+
+        function selectInvoice(fileName) {
+            selectedInvoice = fileName;
+            document.getElementById('selectedInvoice').textContent = 'Selected Invoice: ' + fileName;
+        }
+
+        function compareInvoice() {
+            if (!selectedInvoice) {
+                alert('No invoice selected!');
+                return;
+            }
+            alert('Comparing ' + selectedInvoice);
+            // Implement comparison logic and update the results
+        }
+    </script>
+</body>
+</html>

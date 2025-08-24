@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .navbar {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo, .login {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .pages {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .pages a {
+            text-decoration: none;
+            color: #007bff;
+            padding: 5px;
+        }
+        .content {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .item-list {
+            border-top: 2px solid #ccc;
+            padding-top: 10px;
+        }
+        .item-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-actions button {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Logo</div>
+        <div class="login">Login</div>
+    </div>
+    <div class="pages">
+        <a href="/">Home</a>
+        <a href="/invoices">Invoices</a>
+        <a href="/products">Products</a>
+        <a href="/comparison">Comparison</a>
+    </div>
+    <div class="content">
+        <div class="buttons">
+            <button onclick="sortInvoices()">Sort Filter</button>
+            <button onclick="location.href='/upload'">Add</button>
+        </div>
+        <div class="item-list">
+            <h2>Item List</h2>
+            {% for file in invoice_files %}
+            <div class="item-card">
+                <span>{{ file }}</span>
+                <div class="item-actions">
+                    <button onclick="viewInvoice('{{ file }}')">View</button>
+                    <button onclick="editInvoice('{{ file }}')">Edit</button>
+                    <button onclick="deleteInvoice('{{ file }}')">Delete</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function sortInvoices() {
+            alert('Sorting invoices...');
+            // Implement sorting logic here
+        }
+
+        function viewInvoice(fileName) {
+            alert('Viewing ' + fileName);
+            // Implement logic to view PDF
+        }
+
+        function editInvoice(fileName) {
+            alert('Editing ' + fileName);
+            // Implement logic to edit invoice details
+        }
+
+        function deleteInvoice(fileName) {
+            if (confirm('Are you sure you want to delete ' + fileName + '?')) {
+                alert('Deleting ' + fileName);
+                // Implement logic to delete invoice
+            }
+        }
+    </script>
+</body>
+</html>

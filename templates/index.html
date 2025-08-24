@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .navbar {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo, .login {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .pages {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .pages a {
+            text-decoration: none;
+            color: #007bff;
+            padding: 5px;
+        }
+        .content {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+        .list {
+            width: 45%;
+            border: 2px solid lightpurple;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+        #fileList { margin-top: 20px; }
+        .file-item { cursor: pointer; padding: 8px; border: 1px solid #ddd; margin-top: 5px; }
+        .selected { background-color: #f0f8ff; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Logo</div>
+        <div class="login">Login</div>
+    </div>
+    <div class="pages">
+        <a href="/">Home</a>
+        <a href="/invoices">Invoices</a>
+        <a href="/products">Products</a>
+        <a href="/comparison">Comparison</a>
+    </div>
+    <div class="content">
+        <div class="list">
+            <h2>Action Required List</h2>
+            <!-- Placeholder for Action Required Invoices -->
+        </div>
+        <div class="list">
+            <h2>Ok Invoices List</h2>
+            <div id="fileList">
+                {% for file in invoice_files %}
+                    <div class="file-item" onclick="selectFile(this)">{{ file }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <button onclick="location.href='/add_brand'">Add New Brand</button>
+    <button onclick="location.href='/list_brands'">View Brands</button>
+
+    <script>
+        let selectedFile = null;
+
+        async function submitForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('uploadForm');
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) location.reload();
+            } catch (error) {
+                alert('An error occurred while uploading');
+            }
+            return false; 
+        }
+
+        function selectFile(element) {
+            const items = document.querySelectorAll('.file-item');
+            items.forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedFile = element.textContent;
+        }
+
+        async function parseSelectedFile() {
+            if (!selectedFile) {
+                alert('No file selected!');
+                return;
+            }
+
+            try {
+                const response = await fetch('/parse', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ filename: selectedFile })
+                });
+                const result = await response.json();
+                document.getElementById('parsedContent').textContent = 'Parsed Content: ' + result.content;
+            } catch (error) {
+                alert('An error occurred while parsing');
+            }
+        }
+    </script>
+</body>
+</html>

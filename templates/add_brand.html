@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Brand</title>
+</head>
+<body>
+    <h1>Add a New Brand</h1>
+    <form action="/add_brand" method="post">
+        <label for="brand_name">Brand Name:</label>
+        <input type="text" id="brand_name" name="brand_name" required><br><br>
+
+        <label for="model">Model:</label>
+        <input type="text" id="model" name="model" required><br><br>
+
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" step="0.01" required><br><br>
+
+        <input type="submit" value="Add Brand">
+    </form>
+</body>
+</html>
